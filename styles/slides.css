@@ -1,0 +1,60 @@
+#slides {
+  padding-inline: var(--padding);
+  display: flex;
+  flex: 0 1 100%;
+  align-items: center;
+  gap: var(--padding);
+  overflow-x: scroll;
+  scroll-snap-type: x proximity;
+
+  container: slides / size;
+}
+
+#slides > * {
+  height: 100%;
+  display: contents;
+}
+
+@container slides {
+  .slide {
+    width: min(80cqb, 40rem);
+    max-width: 100%;
+    aspect-ratio: 0.8;
+    background: var(--brown);
+    /*background: url("/public/october.jpg");*/
+    background-size: contain;
+    overflow: hidden;
+    color: var(--cream);
+    /*color: #28fd;*/
+    position: relative;
+    padding: min(3vw, 1.2rem) min(5vw, 2rem);
+    flex-shrink: 0;
+    scroll-snap-align: center;
+
+    /*  display: flex;
+  flex-direction: column;
+  justify-content: start;
+*/
+
+    container: slide / size;
+  }
+}
+
+@container slide {
+  * {
+    --xl: 6cqi;
+    --lg: 4cqi;
+    --md: 3.5cqi;
+    --sm: 3.2cqi;
+    --xs: 2.9cqi;
+
+    --border: 0.4cqi solid currentColor;
+  }
+
+  footer {
+    font-size: var(--sm);
+    position: absolute;
+    bottom: 3cqi;
+    right: 5cqi;
+  }
+}

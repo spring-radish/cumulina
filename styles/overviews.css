@@ -1,0 +1,41 @@
+@container slide {
+  #overview {
+    & hgroup {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.6cqi;
+    }
+
+    & aside {
+      font-size: var(--lg);
+    }
+
+    & time {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    & h1 {
+      text-box-trim: trim-both;
+    }
+
+    & h2 {
+      margin-bottom: 0.8cqi;
+    }
+
+    & ul {
+      margin-top: 1.7cqi;
+      border-bottom: var(--border);
+    }
+
+    & li {
+      border-top: var(--border);
+      padding-block: 1.8cqi;
+    }
+
+    & time {
+      font-size: var(--xs);
+    }
+  }
+}
