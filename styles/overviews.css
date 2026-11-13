@@ -11,15 +11,6 @@
       font-size: var(--lg);
     }
 
-    & time {
-      display: flex;
-      justify-content: space-between;
-    }
-
-    & h1 {
-      text-box-trim: trim-both;
-    }
-
     & h2 {
       margin-bottom: 0.8cqi;
     }

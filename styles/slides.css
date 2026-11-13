@@ -1,5 +1,5 @@
 #slides {
-  padding-inline: var(--padding);
+  padding: var(--padding);
   display: flex;
   flex: 0 1 100%;
   align-items: center;
@@ -47,8 +47,6 @@
     --md: 3.5cqi;
     --sm: 3.2cqi;
     --xs: 2.9cqi;
-
-    --border: 0.4cqi solid currentColor;
   }
 
   footer {

@@ -1,0 +1,54 @@
+#input {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  text-align: center;
+  position: fixed;
+  inset: calc(var(--padding) / 2) auto auto calc(var(--padding) / 2);
+  z-index: 1;
+  outline-width: 0;
+  transition:
+    500ms translate cubic-bezier(0.17, 0.31, 0.19, 0.91),
+    200ms outline-width ease,
+    500ms filter ease;
+
+  translate: calc(-100% + 2lh + 1em);
+
+  label {
+    background: var(--green);
+    cursor: pointer;
+    padding: 1em;
+  }
+
+  input {
+    display: none;
+  }
+
+  svg {
+    height: 2lh;
+    float: right;
+    margin-left: 1lh;
+  }
+
+  ul {
+    width: calc(100% - 2lh - 2em);
+    background: var(--green);
+    text-align: left;
+    padding: 1em;
+  }
+
+  body[robot-state="ready"] &,
+  body:not([robot-state]) &,
+  body.dragover &,
+  body:not(.has-schedule) &,
+  &:hover,
+  &:focus-within {
+    translate: 0%;
+  }
+
+  body.dragover & {
+    outline: var(--border);
+    filter: brightness(1.2);
+  }
+}

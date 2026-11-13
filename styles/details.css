@@ -1,0 +1,73 @@
+#details .slide {
+  /*background: url("/public/unix.jpg");*/
+  /*background-size: contain;*/
+  /*color: #f4fd;*/
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@container slide {
+  #details {
+    & * {
+      --lg: 4.5cqi;
+      --md: 3.9cqi;
+      --xs: 2cqi;
+    }
+
+    img,
+    section {
+      flex: 1 1 1px;
+    }
+
+    img {
+      display: block;
+      margin: 3.1cqi auto;
+    }
+
+    time {
+      font-size: var(--lg);
+      font-weight: 700;
+    }
+
+    section {
+      font-family: "Baskerville";
+      border-top: var(--border);
+      margin-block: 1.2cqi 1lh;
+      font-size: var(--md);
+      padding-block: 1.2cqi;
+    }
+
+    footer {
+      position: static;
+
+      & h2 {
+        font-weight: normal;
+      }
+
+      & span {
+        font-size: var(--xs);
+      }
+
+      &::before {
+        content: "";
+        width: calc(100% - 7cqi);
+        display: block;
+        border-top: var(--border);
+        margin-bottom: 1.2cqi;
+      }
+
+      &::after {
+        content: "";
+        display: block;
+        width: 16cqi;
+        aspect-ratio: 1.05;
+        background: no-repeat center/contain url("/public/mouse.png");
+        scale: -1 1;
+        position: absolute;
+        right: 1cqi;
+        bottom: 1.3cqi;
+      }
+    }
+  }
+}
