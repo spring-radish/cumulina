@@ -4,16 +4,83 @@
     <meta charset="UTF-8" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calyx</title>
+    <title>Cumulina</title>
   </head>
   <body>
     <form id="input">
-      <label for="fileinput"> Drop your CSV and image files here </label>
-      <input id="fileinput" type="file" multiple />
+      <label for="file-input">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 275 346">
+          <path
+            style="
+              fill: none;
+              stroke-linejoin: round;
+              stroke-width: 13px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 2.756 124.617 C 2.756 186.397 0 199.611 0 261.392 C 0 276.342 0 291.292 0 306.242 C 0 307.272 -0.086 318.676 2.214 318.676 C 6.819 318.676 15.648 326.789 21.689 328.001 C 32.32 330.134 44.468 327.527 55.328 328.889 C 66.563 330.298 77.615 332.897 88.967 333.774 C 109.446 335.354 126.48 328.588 146.066 325.781 C 166.169 322.899 167.127 321.784 187.655 321.784 C 204.613 321.784 220.708 324.582 237.671 324.004 C 253.634 323.46 259.941 297.08 260.688 283.595 C 263.406 234.502 260.688 174.103 260.688 124.946 C 260.688 97.743 263.563 69.519 262.9 43.683 C 262.449 26.083 245.364 0.729 230.946 0.729 C 212.652 0.729 211.704 0.729 193.409 0.729 C 175.262 0.729 177.049 0.729 158.902 0.729 C 151.612 0.729 140.695 -1.175 133.672 1.173 C 121.703 5.176 106.539 -0.98 95.164 4.726 C 79.839 12.413 67.963 33.517 58.426 46.912 C 47.15 62.751 38.467 71.667 25.991 86.687 C 22.59 90.783 14.284 101.781 11.419 106.091 C 10.17 107.971 1.29 117.308 3.541 117.308 C 18.843 117.308 39.236 121.958 55.328 121.958 C 61.571 121.958 70.932 123.456 76.574 120.626 C 80.708 118.552 91.74 117.67 94.866 109.305 C 96.061 106.107 102.899 91.483 103.138 81.548 C 103.588 62.871 104.669 50.455 102.873 25.253 C 102.765 23.736 99.536 2.767 99.536 2.767"
+          ></path>
+          <path
+            style="
+              fill: none;
+              stroke-width: 6px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 122.307 51.024 C 157.849 51.024 193.882 51.468 228.956 51.468"
+          ></path>
+          <path
+            style="
+              fill: none;
+              stroke-width: 6px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 229.398 94.089 C 220.99 94.089 212.583 94.089 204.175 94.089 C 186.034 94.089 167.827 93.645 149.744 93.645 C 142.611 93.645 135.498 91.869 128.503 91.869 C 127.981 91.869 122.307 91.869 122.307 91.869"
+          ></path>
+          <path
+            style="
+              fill: none;
+              stroke-width: 6px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 44.865 291.786 C 44.865 291.786 44.865 281.391 44.865 280.687 C 44.865 269.262 41.766 253.606 54.158 247.39 C 58.425 245.249 73.305 240.218 78.055 243.394 C 82.39 246.294 85.424 268.989 97.968 258.045 C 114.188 243.895 96.96 195.672 124.077 187.899 C 138.055 183.892 139.988 207.365 142.664 216.756 C 144.061 221.664 144.383 227.428 151.071 225.192 C 158.248 222.792 161.94 205.599 163.905 199.442 C 171.08 176.943 178.215 139.238 210.37 142.171 C 222.419 143.27 224.693 163.327 226.301 172.36 C 231.13 199.489 232.656 230.936 221.433 256.269 C 218.075 263.85 214.96 270.961 212.583 278.911 C 212.492 279.213 211.255 288.678 211.255 288.678"
+          ></path>
+          <path
+            style="
+              fill: none;
+              stroke-width: 6px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 40.181 145.301 C 40.181 145.301 61.863 144.009 63.363 144.009 C 86.888 144.009 110.555 144.655 133.554 144.655"
+          ></path>
+          <path
+            style="
+              fill: none;
+              stroke-width: 6px;
+              stroke-linecap: round;
+              stroke: rgb(255, 252, 222);
+            "
+            d="M 33.406 188.816 C 44.997 188.816 56.588 188.816 68.179 188.816 C 68.423 188.816 78.482 188.816 78.482 188.816"
+          ></path>
+        </svg>
+        <span>Drop CSV and images anywhere <br />or click here to pick</span>
+        <input
+          id="file-input"
+          type="file"
+          multiple
+          accept="image/*, text/csv"
+        />
+      </label>
+      <ul class="hidden">
+        <li>Uploads:</li>
+      </ul>
     </form>
     <main id="slides">
-      <section id="overview">
-        <div class="slide">
+      <div id="overview">
+        <article class="slide hidden">
           <hgroup>
             <h1>This Month’s Happenings</h1>
             <aside>1/1</aside>
@@ -22,9 +89,25 @@
           <p>Member coworking hours: Mon. - Thurs. (10 AM - 6 PM)</p>
           <ul></ul>
           <footer>Mouse Arts & Letters • 555 W. 31st St.</footer>
-        </div>
-      </section>
-      <section id="details"></section>
+        </article>
+      </div>
+      <div id="details">
+        <template id="detail-template">
+          <article class="slide">
+            <h1></h1>
+            <img src="" alt="" />
+            <time><span></span><span></span></time>
+            <section></section>
+            <footer>
+              <h2>Mouse Arts & Letters • 555 W. 31st St.</h2>
+              <span
+                >learn more: mouseartsandletters.org • IG @mouseartsandletters •
+                email: hello@mouseartsandletters.org</span
+              >
+            </footer>
+          </article>
+        </template>
+      </div>
     </main>
     <!-- <script type="module" src="/src/main.js"></script> -->
     <script type="module" src="/vanilla/main.js"></script>
