@@ -134,7 +134,19 @@ export function makeDetail(entry) {
   details.append(slide);
 }
 
-function slideify(container) {}
+const picturePicker = document.querySelector("#picture-picker");
+
+export function makePictures(images) {
+  picturePicker.innerHTML = "";
+  for (const [name, url] of images) {
+    const li = document.createElement("li");
+    const img = document.createElement("img");
+    img.setAttribute("src", url);
+    img.setAttribute("alt", name);
+    li.append(img);
+    picturePicker.append(li);
+  }
+}
 
 function timeFormat(string) {
   return string

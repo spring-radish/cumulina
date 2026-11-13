@@ -122,6 +122,7 @@ function renderDocument(ctx) {
     console.log(entry);
     Render.makeDetail(entry);
   });
+  Render.makePictures(ctx.images);
 }
 
 function exportImages(ctx) {}
