@@ -53,13 +53,13 @@ const machine = Robot.createMachine(
     currentSchedule: [],
     images: new Map(),
     missingFields: [],
-    overviewSplits: [],
   }),
 );
 
-export const model = Robot.interpret(machine, () =>
-  console.log("currently", model.machine.current, "with", model.context),
-);
+export const model = Robot.interpret(machine, () => {
+  console.log("currently", model.machine.current, "with", model.context);
+  document.body.setAttribute("robot-state", model.machine.current);
+});
 
 /**
  * ===== Actions =====
@@ -78,6 +78,13 @@ function schema(data) {
   ]);
 }
 
+const filesUploaded = document.querySelector("#input ul");
+function fileItem(file) {
+  const li = document.createElement("li");
+  li.innerText = file.name;
+  return li;
+}
+
 function parseUploads(ctx) {
   return new Promise(async (resolve, reject) => {
     // console.log("parsing", ctx.fileList);
@@ -91,10 +98,15 @@ function parseUploads(ctx) {
             const entries = results.data.map(schema);
             ctx.originalSchedule = ctx.originalSchedule.concat(entries);
             ctx.currentSchedule = ctx.currentSchedule.concat(entries);
+            document.body.classList.add("has-schedule");
           },
         });
+        filesUploaded.append(fileItem(file));
+        filesUploaded.classList.remove("hidden");
       } else if (file.type.startsWith("image/")) {
         ctx.images.set(`${file.name}`, URL.createObjectURL(file));
+        filesUploaded.append(fileItem(file));
+        filesUploaded.classList.remove("hidden");
       } else {
         Messaging.alert(`The file ${file.name} looks like a ${file.type}.`);
       }
@@ -106,6 +118,10 @@ function parseUploads(ctx) {
 function renderDocument(ctx) {
   // console.log("rendering");
   Render.makeOverview(ctx.currentSchedule);
+  ctx.currentSchedule.forEach((entry) => {
+    console.log(entry);
+    Render.makeDetail(entry);
+  });
 }
 
 function exportImages(ctx) {}

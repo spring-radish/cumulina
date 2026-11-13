@@ -4,10 +4,15 @@ const container = document.querySelector("#slides");
 const overview = document.querySelector("#overview");
 const details = document.querySelector("#details");
 
+const overviewTemplate = overview.querySelector("#overview-template");
+const detailTemplate = details.querySelector("#detail-template");
+
 export function makeOverview(schedule) {
+  if (schedule.length < 1) return;
   let pageCount = 1;
   const now = new Date();
-  let slideContainer = document.querySelector("#overview .slide");
+  let slideContainer = overview.querySelector(".slide");
+  slideContainer.classList.remove("hidden");
   let thisMonth =
     new Date(
       `${schedule[0].get("date")} ${now.getFullYear()}`,
@@ -16,22 +21,20 @@ export function makeOverview(schedule) {
   fillOverviewSlide(slideContainer, schedule, pageCount);
 
   let offset = Paging.splitOverview(slideContainer);
-  console.log(offset);
-  try {
-    while (offset !== null) {
-      pageCount += 1;
-      // console.log("in paging loop with offset", offset);
-      slideContainer = slideContainer.cloneNode(true);
-      schedule = schedule.slice(offset);
-      // console.log(fillOverviewSlide(slideContainer, schedule));
-      overview.append(slideContainer);
-      fillOverviewSlide(slideContainer, schedule, pageCount);
+  // console.log(offset);
 
-      offset = Paging.splitOverview(slideContainer);
-    }
-  } catch (err) {
-    console.error(err.message);
+  while (offset !== null) {
+    pageCount += 1;
+    // console.log("in paging loop with offset", offset);
+    slideContainer = slideContainer.cloneNode(true);
+    schedule = schedule.slice(offset);
+    // console.log(fillOverviewSlide(slideContainer, schedule));
+    overview.append(slideContainer);
+    fillOverviewSlide(slideContainer, schedule, pageCount);
+
+    offset = Paging.splitOverview(slideContainer);
   }
+
   overview
     .querySelectorAll(".slide hgroup aside")
     .forEach((aside) => (aside.innerText += `/${pageCount}`));
@@ -90,7 +93,46 @@ export function makeOverview(schedule) {
   }
 }
 
-function makeDetail(event) {}
+export function makeDetail(entry) {
+  // Guard
+  if (!entry.get("title") && !entry.get("subtitle")) return;
+
+  // Make element
+  const now = new Date();
+  const slide = document.importNode(detailTemplate.content, true);
+
+  // console.log("slide:", slide, entry);
+
+  // Date Logic
+  let entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
+  if (entryDate.getMonth() < now.getMonth()) {
+    entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+  }
+
+  // "Title: Subtitle"
+  slide.querySelector("h1").innerText = [
+    entry.get("title"),
+    entry.get("subtitle"),
+  ]
+    .filter((x) => !!x)
+    .join(": ");
+
+  // "Thursday, October 1"
+  slide.querySelectorAll("time span")[0].innerText =
+    entryDate.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    });
+
+  // "7 PM - 9 PM"
+  slide.querySelectorAll("time span")[1].innerText =
+    `${timeFormat(entry.get("startTime"))} - ${timeFormat(entry.get("endTime"))}`;
+
+  // Description
+  slide.querySelector("section").innerText = entry.get("description");
+  details.append(slide);
+}
 
 function slideify(container) {}
 

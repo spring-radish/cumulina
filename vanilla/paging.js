@@ -9,7 +9,7 @@ export function splitOverview(slideElement) {
 
   while (ul.getBoundingClientRect().bottom >= floor) {
     const children = ul.children;
-    console.log("removing", children.item(children.length - 1));
+    // console.log("removing", children.item(children.length - 1));
     children.item(children.length - 1).remove();
   }
 

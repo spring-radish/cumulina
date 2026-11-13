@@ -1,15 +1,9 @@
 import { model } from "./model";
+import * as Upload from "./upload";
 import "/styles/styles.css";
 
 const init = () => {
-  // model.send("test");
-  console.log("currentState", model.machine.current);
-
-  const fileinput = document.querySelector("#fileinput");
-
-  fileinput.addEventListener("change", (e) => {
-    model.send({ type: "upload", data: e.target.files });
-  });
+  Upload.init();
 };
 
 init();
