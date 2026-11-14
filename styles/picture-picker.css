@@ -7,7 +7,8 @@
   /*right: 0;*/
   overflow: scroll hidden;
   border-inline: var(--border);
-  flex: 1 0 auto;
+  flex: 1 0 1px;
+  white-space: nowrap;
 
   li {
     display: inline-block;
@@ -21,6 +22,7 @@
   img {
     height: 100%;
     width: auto;
+    cursor: pointer;
   }
 
   div {
@@ -42,6 +44,7 @@
     aspect-ratio: 1;
     width: 6vh;
     border-radius: 0;
+    cursor: pointer;
 
     &:first-of-type {
       margin-right: var(--padding);
