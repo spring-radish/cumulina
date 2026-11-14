@@ -45,6 +45,7 @@
     width: 6vh;
     border-radius: 0;
     cursor: pointer;
+    forced-color-adjust: none;
 
     &:first-of-type {
       margin-right: var(--padding);
