@@ -9,7 +9,6 @@ export function init() {
 
   document.addEventListener("drop", (e) => {
     e.preventDefault();
-    dragCount = 0;
     document.body.classList.remove("dragover");
     console.log(e.dataTransfer.items);
     let files = [];
@@ -21,74 +20,18 @@ export function init() {
         files.push(item.getAsFile());
       }
     }
+    if (files.length < 1) return;
     model.send({ type: "upload", data: files });
   });
 
-  // fileInput.addEventListener("dragover", (e) => {
-  //   const fileItems = [...e.dataTransfer.items].filter(
-  //     (item) => item.kind === "file",
-  //   );
-  //   if (fileItems.length > 0) {
-  //     e.preventDefault();
-  //     if (
-  //       fileItems.some(
-  //         (item) => item.type.startsWith("image/") || item.type === "text/csv",
-  //       )
-  //     ) {
-  //       e.dataTransfer.dropEffect = "copy";
-  //     } else {
-  //       e.dataTransfer.dropEffect = "none";
-  //     }
-  //   }
-  // });
-
-  // window.addEventListener("dragover", (e) => {
-  //   const fileItems = [...e.dataTransfer.items].filter(
-  //     (item) => item.kind === "file",
-  //   );
-  //   if (fileItems.length > 0) {
-  //     e.preventDefault();
-  //     if (!fileInput.contains(e.target)) {
-  //       e.dataTransfer.dropEffect = "none";
-  //     }
-  //   }
-  // });
-
-  // document.addEventListener("dragover", (e) => {
-  //   // if (!inside) return;
-  //   // inside = false;
-  //   // e.stopImmediatePropagation();
-  //   document.body.classList.add("dragover");
-  //   console.log("dragover");
-  //   e.dataTransfer.dropEffect = "copy";
-  //   e.preventDefault();
-  // });
-  // document.addEventListener("dragleave", (e) => {
-  //   // if (!inside) return;
-  //   // inside = false;
-  //   // e.stopImmediatePropagation();
-  //   document.body.classList.remove("dragover");
-  //   console.log("dragleave");
-  // });
-
-  let dragCount = 0;
   document.addEventListener("dragover", (e) => {
     e.preventDefault();
-    // dragCount += 1;
-    // console.log("dragover");
-    // if (dragCount > 1) return;
+    if (![...e.dataTransfer.items].some((item) => item.kind === "file")) return;
     document.body.classList.add("dragover");
     e.dataTransfer.dropEffect = "copy";
   });
   document.addEventListener("dragleave", (e) => {
     e.preventDefault();
-    // dragCount -= 1;
-    console.log("dragleave");
-    // if (dragCount !== 0) return;
-    // dragCount = 0;
-    // if (!inside) return;
-    // inside = false;
-    // e.stopImmediatePropagation();
     document.body.classList.remove("dragover");
   });
 }
