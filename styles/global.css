@@ -15,8 +15,9 @@ html {
   --brown: #482d22;
   --cream: #fffcde;
   --green: #223d48;
+  --purple: #652b67;
 
-  --border: 0.4cqi solid currentColor;
+  --border: min(0.4cqi, 2px) solid currentColor;
 
   --xl: 20px;
   --lg: 16px;
