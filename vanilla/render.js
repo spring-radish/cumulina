@@ -1,4 +1,5 @@
 import * as Paging from "./paging.js";
+import * as Pictures from "./pictures.js";
 
 const container = document.querySelector("#slides");
 const overview = document.querySelector("#overview");
@@ -35,9 +36,9 @@ export function makeOverview(schedule) {
     offset = Paging.splitOverview(slideContainer);
   }
 
-  overview
-    .querySelectorAll(".slide hgroup aside")
-    .forEach((aside) => (aside.innerText += `/${pageCount}`));
+  overview.querySelectorAll(".slide hgroup aside").forEach((aside) => {
+    aside.innerText += `/${pageCount}`;
+  });
 
   function fillOverviewSlide(slideElement, schedule, pageCount) {
     const listItems = schedule.map((entry) => {
@@ -88,50 +89,59 @@ export function makeOverview(schedule) {
     slideElement.querySelector("ul").replaceChildren(...listItems);
     slideElement.querySelector("h1").innerText = `${thisMonth} Happenings`;
     slideElement.querySelector("aside").innerText = pageCount;
+    slideElement.setAttribute("id", `overview-${pageCount}`);
 
     return undefined;
   }
 }
 
-export function makeDetail(entry) {
-  // Guard
-  if (!entry.get("title") && !entry.get("subtitle")) return;
+export function makeDetail(entry, i) {
+  try {
+    // Guard
+    if (!entry.get("title") && !entry.get("subtitle")) return;
 
-  // Make element
-  const now = new Date();
-  const slide = document.importNode(detailTemplate.content, true);
+    // Make element
+    const now = new Date();
+    const slide = document.importNode(detailTemplate.content, true);
 
-  // console.log("slide:", slide, entry);
+    // console.log("slide:", slide, entry);
 
-  // Date Logic
-  let entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
-  if (entryDate.getMonth() < now.getMonth()) {
-    entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+    // Date Logic
+    let entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
+    if (entryDate.getMonth() < now.getMonth()) {
+      entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+    }
+
+    // "Title: Subtitle"
+    const fullTitle = [entry.get("title"), entry.get("subtitle")]
+      .filter((x) => !!x)
+      .join(": ");
+
+    slide.querySelector("h1").innerText = fullTitle;
+
+    // "Thursday, October 1"
+    slide.querySelectorAll("time span")[0].innerText =
+      entryDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      });
+
+    // "7 PM - 9 PM"
+    slide.querySelectorAll("time span")[1].innerText =
+      `${timeFormat(entry.get("startTime"))} - ${timeFormat(entry.get("endTime"))}`;
+
+    // Description
+    slide.querySelector("section").innerText = entry.get("description");
+
+    // Append
+    details.append(slide);
+
+    // ID
+    details.lastElementChild.setAttribute("id", `detail-${i + 1}`);
+  } catch (err) {
+    console.error(err.message);
   }
-
-  // "Title: Subtitle"
-  slide.querySelector("h1").innerText = [
-    entry.get("title"),
-    entry.get("subtitle"),
-  ]
-    .filter((x) => !!x)
-    .join(": ");
-
-  // "Thursday, October 1"
-  slide.querySelectorAll("time span")[0].innerText =
-    entryDate.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    });
-
-  // "7 PM - 9 PM"
-  slide.querySelectorAll("time span")[1].innerText =
-    `${timeFormat(entry.get("startTime"))} - ${timeFormat(entry.get("endTime"))}`;
-
-  // Description
-  slide.querySelector("section").innerText = entry.get("description");
-  details.append(slide);
 }
 
 const picturePicker = document.querySelector("#picture-picker");
@@ -146,6 +156,8 @@ export function makePictures(images) {
     li.append(img);
     picturePicker.append(li);
   }
+
+  Pictures.listenPicturePicker();
 }
 
 function timeFormat(string) {
