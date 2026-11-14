@@ -13,6 +13,14 @@ export function listenForActiveSlide() {
 }
 
 function setActive(entries) {
+  const centralEntry = entries
+    .sort(
+      (entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio,
+    )
+    .at(0);
+
+  if (centralEntry.intersectionRatio < 1) return;
+
   document
     .querySelectorAll(".slide")
     .forEach((slide) => slide.classList.remove("active"));
@@ -21,18 +29,14 @@ function setActive(entries) {
     .querySelectorAll("#picture-picker img")
     .forEach((img) => img.classList.remove("active-image"));
 
-  for (const entry of entries) {
-    // console.log(entry.intersectionRatio, entry.target);
-    if (entry.intersectionRatio < 1) continue;
-    entry.target.classList.add("active");
+  centralEntry.target.classList.add("active");
 
-    const imgSrc = entry.target.querySelector("img")?.getAttribute("src");
-    if (!imgSrc) continue;
+  const imgSrc = centralEntry.target.querySelector("img")?.getAttribute("src");
+  if (!imgSrc) return;
 
-    const activeImg = document.querySelector(
-      `#picture-picker img[src="${imgSrc}"]`,
-    );
+  const activeImg = document.querySelector(
+    `#picture-picker img[src="${imgSrc}"]`,
+  );
 
-    activeImg.classList.add("active-image");
-  }
+  activeImg.classList.add("active-image");
 }
