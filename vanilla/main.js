@@ -7,9 +7,9 @@ const init = () => {
 
   document.querySelector("#export-button").addEventListener("click", (e) => {
     e.preventDefault();
-    // if (model.machine.current === "exporting") return;
+    if (model.machine.current === "exporting") return;
     document.body.setAttribute("robot-state", "exporting");
-    setTimeout(() => model.send({ type: "export" }), 500);
+    model.send({ type: "export" });
   });
 };
 
