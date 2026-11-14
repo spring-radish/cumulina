@@ -79,3 +79,8 @@ time {
   justify-content: space-between;
   flex-wrap: wrap;
 }
+
+#download-link {
+  position: absolute;
+  top: -999px;
+}
