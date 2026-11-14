@@ -2,6 +2,8 @@ import * as Robot from "robot3";
 import * as Messaging from "./messaging.js";
 import * as Papa from "papaparse";
 import * as Render from "./render.js";
+import * as Intersection from "./intersection.js";
+import * as Export from "./export.js";
 
 const machine = Robot.createMachine(
   /**
@@ -31,7 +33,11 @@ const machine = Robot.createMachine(
         Robot.action(renderDocument),
       ),
       Robot.transition("upload", "parsing", Robot.reduce(setFileList)),
-      Robot.transition("export", "exporting", Robot.guard(isComplete)),
+      Robot.transition(
+        "export",
+        "exporting",
+        // Robot.guard(isComplete)
+      ),
       Robot.transition("export", "confirmation"),
     ),
     confirmation: Robot.state(
@@ -95,9 +101,9 @@ function parseUploads(ctx) {
         const parsed = Papa.parse(text, {
           header: true,
           complete: (results) => {
-            const entries = results.data.map(schema);
-            ctx.originalSchedule = ctx.originalSchedule.concat(entries);
-            ctx.currentSchedule = ctx.currentSchedule.concat(entries);
+            const entries = results.data.map(schema).filter(hasTitle);
+            ctx.originalSchedule = merge(ctx.originalSchedule, entries);
+            ctx.currentSchedule = merge(ctx.currentSchedule, entries);
             document.body.classList.add("has-schedule");
           },
         });
@@ -115,17 +121,46 @@ function parseUploads(ctx) {
   });
 }
 
+function merge(schedule, newEntries) {
+  for (const entryA of newEntries) {
+    if (
+      schedule.some(
+        (entryB) =>
+          entryA.get("title") === entryB.get("title") &&
+          entryA.get("subtitle") === entryB.get("subtitle"),
+      )
+    )
+      continue;
+
+    schedule.push(entryA);
+  }
+
+  schedule.sort((a, b) =>
+    a.get("date").localeCompare(b.get("date"), "en", {
+      numeric: true,
+      sensitivity: "base",
+    }),
+  );
+
+  return schedule;
+}
+
+function hasTitle(entry) {
+  return !!entry.get("title") || !!entry.get("subtitle");
+}
+
 function renderDocument(ctx) {
   // console.log("rendering");
   Render.makeOverview(ctx.currentSchedule);
-  ctx.currentSchedule.forEach((entry) => {
-    console.log(entry);
-    Render.makeDetail(entry);
-  });
+  ctx.currentSchedule.forEach(Render.makeDetail);
+  Intersection.listenForActiveSlide();
+
   Render.makePictures(ctx.images);
 }
 
-function exportImages(ctx) {}
+function exportImages(ctx) {
+  Export.downloadAll();
+}
 
 /**
  * ===== Reducers =====
