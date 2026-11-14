@@ -16,9 +16,10 @@ export function makeOverview(schedule) {
   let slideContainer = overview.querySelector(".slide");
   slideContainer.classList.remove("hidden");
   let thisMonth =
-    new Date(
-      `${schedule[0].get("date")} ${now.getFullYear()}`,
-    ).toLocaleDateString("en-US", { month: "long" }) ?? "This Month’s";
+    new Date(`${schedule[0].get("date")}`) ??
+    new Date(`${schedule[0].get("date")} ${now.getFullYear()}`);
+  thisMonth =
+    thisMonth.toLocaleDateString("en-US", { month: "long" }) ?? "This Month’s";
 
   fillOverviewSlide(slideContainer, schedule, pageCount);
 
@@ -47,9 +48,12 @@ export function makeOverview(schedule) {
       if (!entry.get("title") && !entry.get("subtitle")) return "";
 
       // Date Logic
-      let entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
-      if (entryDate.getMonth() < now.getMonth()) {
-        entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+      let entryDate = new Date(`${entry.get("date")}`);
+      if (!entryDate.valueOf()) {
+        entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
+        if (entryDate.getMonth() < now.getMonth()) {
+          entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+        }
       }
       // console.log(entryDate);
 
@@ -108,9 +112,12 @@ export function makeDetail(entry, i) {
     // console.log("slide:", slide, entry);
 
     // Date Logic
-    let entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
-    if (entryDate.getMonth() < now.getMonth()) {
-      entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+    let entryDate = new Date(`${entry.get("date")}`);
+    if (!entryDate.valueOf()) {
+      entryDate = new Date(`${entry.get("date")} ${now.getFullYear()}`);
+      if (entryDate.getMonth() < now.getMonth()) {
+        entryDate = new Date(`${entry.get("date")} ${now.getFullYear() + 1}`);
+      }
     }
 
     // "Title: Subtitle"
@@ -164,7 +171,7 @@ export function makePictures(images) {
           button.setAttribute("type", "button");
           button.setAttribute("value", color.hex);
           button.style.background = color.hex;
-          if (color.lightness > 0.6) button.setAttribute("light", "true");
+          if (color.lightness > 0.5) button.setAttribute("light", "true");
           return button;
         }),
       );
