@@ -1,24 +1,20 @@
 @font-face {
   font-family: "Almarai";
-  src: url("/public/Almarai-Regular.ttf") format("truetype");
+  src: url("/Almarai-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
 }
 @font-face {
   font-family: "Almarai";
-  src: url("/public/Almarai-Bold.ttf") format("truetype");
+  src: url("/Almarai-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
 }
-@font-face {
-  font-family: "Almarai";
-  src: url("/public/Almarai-ExtraBold.ttf") format("truetype");
-  font-weight: 800;
+/*@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/LibreBaskerville.woff") format("woff");
+  font-weight: normal;
   font-style: normal;
+  font-size-adjust: 0.8;
 }
-@font-face {
-  font-family: "Almarai";
-  src: url("/public/Almarai-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-}
+*/
