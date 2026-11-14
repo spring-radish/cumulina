@@ -1,55 +1,123 @@
-#input {
+body > header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-content: center;
-  text-align: center;
-  position: fixed;
-  inset: calc(var(--padding) / 2) auto auto calc(var(--padding) / 2);
-  z-index: 1;
+  height: 4lh;
+  border-bottom: var(--border);
+  flex-direction: row;
+  width: 100%;
+}
 
-  transition: 500ms translate cubic-bezier(0.17, 0.31, 0.19, 0.91);
+form {
+  background: var(--brown);
+  overflow: hidden;
+  interpolate-size: allow-keywords;
 
-  translate: calc(-100% + 2lh + 1em);
+  transition: 500ms flex-basis;
+
+  flex: 0 0 3.2lh;
+
+  &:hover,
+  &:focus-within {
+    flex-basis: auto;
+  }
 
   label {
-    background: var(--green);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    /*height: 100%;*/
+    width: max-content;
     cursor: pointer;
     outline-width: 0;
-    padding: 1em;
+    padding: 0.7em;
     transition:
       200ms outline-width ease,
       500ms filter ease;
   }
 
-  input {
+  input,
+  button {
     display: none;
   }
 
   svg {
-    height: 2lh;
+    height: 2.5lh;
     float: right;
     margin-left: 1lh;
   }
+}
+#input {
+  background: var(--green);
 
   ul {
     width: calc(100% - 2lh - 2em);
     background: var(--green);
     text-align: left;
     padding: 1em;
+    display: none;
+  }
+
+  label {
+    float: right;
   }
 
   body[robot-state="ready"] &,
   body:not([robot-state]) &,
   body.dragover &,
-  body:not(.has-schedule) &,
-  &:hover,
-  &:focus-within {
-    translate: 0%;
+  body:not(.has-schedule) & {
+    flex-basis: auto;
   }
 
-  body.dragover & label {
-    outline: var(--border);
-    filter: brightness(1.2);
+  body.dragover & {
+    filter: brightness(1.5);
+  }
+}
+
+#export {
+  align-items: start;
+  background: var(--purple);
+
+  &:not(:hover, :focus-within) {
+    flex-basis: 3.7lh;
+  }
+
+  body[robot-state="exporting"] & {
+    flex-basis: auto;
+
+    label {
+      cursor: not-allowed;
+    }
+    label span {
+      display: none;
+    }
+    label::after {
+      content: "Exporting...";
+    }
+
+    svg {
+      animation: 5s infinite rotate;
+    }
+  }
+
+  body:not(.has-schedule) & {
+    flex-basis: 0;
+  }
+
+  label {
+    /*justify-content: start;*/
+  }
+
+  svg {
+    float: left;
+    margin-inline: 0 1lh;
+  }
+}
+
+@keyframes rotate {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
   }
 }
