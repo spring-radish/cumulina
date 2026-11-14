@@ -19,6 +19,9 @@ function setImageInActive(e) {
   activeSlideImg.setAttribute("src", imageUrl);
   activeSlideImg.setAttribute("alt", imageAlt);
 
+  document
+    .querySelectorAll("#picture-picker img")
+    .forEach((img) => img.classList.remove("active-image"));
   pickedImage.classList.add("active-image");
 }
 
@@ -31,8 +34,8 @@ function setColorInActive(e) {
 
   activeSlide.style.setProperty("--background", pickedColor);
   if (e.target.getAttribute("light")) {
-    activeSlide.style.setProperty("color", "black");
+    activeSlide.classList.add("light");
   } else {
-    activeSlide.style.removeProperty("color");
+    activeSlide.classList.remove("light");
   }
 }

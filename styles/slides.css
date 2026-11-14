@@ -32,11 +32,20 @@
     flex-shrink: 0;
     scroll-snap-align: center;
 
+    &.light {
+      color: black;
+
+      footer::after {
+        background-image: url("/mouse-light.png");
+      }
+    }
+
     &.capturing {
       width: 1080px;
       padding: 21.6px 36px;
       --cqi: 10.8px;
     }
+
     /*  display: flex;
   flex-direction: column;
   justify-content: start;
