@@ -76,6 +76,7 @@ form {
 #export {
   align-items: start;
   background: var(--purple);
+  border-left: var(--border);
 
   &:not(:hover, :focus-within) {
     flex-basis: 3.7lh;
@@ -101,6 +102,7 @@ form {
 
   body:not(.has-schedule) & {
     flex-basis: 0;
+    border-width: 0;
   }
 
   label {
