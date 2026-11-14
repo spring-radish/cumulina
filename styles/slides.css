@@ -15,6 +15,16 @@
   display: contents;
 }
 
+#overview > .slide:first-child {
+  margin-left: 25vw;
+}
+#overview > .slide:last-child {
+  margin-right: 10vw;
+}
+#details > .slide:last-child {
+  margin-right: 25vw;
+}
+
 @container slides {
   .slide {
     width: min(80cqb, 40rem);
