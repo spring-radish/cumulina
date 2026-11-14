@@ -81,7 +81,6 @@ function schema(data) {
     ["startTime", data["Start Time"]],
     ["endTime", data["End Time"]],
     ["description", data["Description"]],
-    ["image", data["Image"]],
   ]);
 }
 
