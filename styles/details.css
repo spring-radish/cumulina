@@ -22,6 +22,10 @@
       --xs: calc(1.9 * var(--cqi));
     }
 
+    h1 {
+      text-wrap: balance;
+    }
+
     img {
       display: block;
       margin: calc(3.1 * var(--cqi)) auto;
