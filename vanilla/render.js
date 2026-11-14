@@ -1,3 +1,4 @@
+import { extractColors } from "extract-colors";
 import * as Paging from "./paging.js";
 import * as Pictures from "./pictures.js";
 
@@ -154,6 +155,21 @@ export function makePictures(images) {
     img.setAttribute("src", url);
     img.setAttribute("alt", name);
     li.append(img);
+    extractColors(url).then((colors) => {
+      const options = document.createElement("div");
+      colors.unshift({ hex: "#482d22" });
+      options.append(
+        ...colors.map((color) => {
+          const button = document.createElement("input");
+          button.setAttribute("type", "button");
+          button.setAttribute("value", color.hex);
+          button.style.background = color.hex;
+          if (color.lightness > 0.6) button.setAttribute("light", "true");
+          return button;
+        }),
+      );
+      li.append(options);
+    });
     picturePicker.append(li);
   }
 

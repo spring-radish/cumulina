@@ -20,7 +20,7 @@
     width: min(80cqb, 40rem);
     max-width: 100%;
     aspect-ratio: 0.8;
-    background: var(--brown);
+    background: var(--background, var(--brown));
     /*background: url("/public/october.jpg");*/
     background-size: contain;
     overflow: hidden;

@@ -17,8 +17,22 @@ function setActive(entries) {
     .querySelectorAll(".slide")
     .forEach((slide) => slide.classList.remove("active"));
 
+  document
+    .querySelectorAll("#picture-picker img")
+    .forEach((img) => img.classList.remove("active-image"));
+
   for (const entry of entries) {
-    console.log(entry.intersectionRatio, entry.target);
-    if (entry.intersectionRatio === 1) entry.target.classList.add("active");
+    // console.log(entry.intersectionRatio, entry.target);
+    if (entry.intersectionRatio < 1) continue;
+    entry.target.classList.add("active");
+
+    const imgSrc = entry.target.querySelector("img")?.getAttribute("src");
+    if (!imgSrc) continue;
+
+    const activeImg = document.querySelector(
+      `#picture-picker img[src="${imgSrc}"]`,
+    );
+
+    activeImg.classList.add("active-image");
   }
 }

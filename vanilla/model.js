@@ -4,6 +4,7 @@ import * as Papa from "papaparse";
 import * as Render from "./render.js";
 import * as Intersection from "./intersection.js";
 import * as Export from "./export.js";
+import { extractColors } from "extract-colors/lib/worker-wrapper";
 
 const machine = Robot.createMachine(
   /**
@@ -63,7 +64,7 @@ const machine = Robot.createMachine(
 );
 
 export const model = Robot.interpret(machine, () => {
-  console.log("currently", model.machine.current, "with", model.context);
+  // console.log("currently", model.machine.current, "with", model.context);
   document.body.setAttribute("robot-state", model.machine.current);
 });
 
@@ -110,8 +111,9 @@ function parseUploads(ctx) {
         filesUploaded.append(fileItem(file));
         filesUploaded.classList.remove("hidden");
       } else if (file.type.startsWith("image/")) {
-        ctx.images.set(`${file.name}`, URL.createObjectURL(file));
-        filesUploaded.append(fileItem(file));
+        const url = URL.createObjectURL(file);
+        ctx.images.set(`${file.name}`, url);
+        filesUploaded.append(fileItem(file.name));
         filesUploaded.classList.remove("hidden");
       } else {
         Messaging.alert(`The file ${file.name} looks like a ${file.type}.`);

@@ -22,4 +22,29 @@
     height: 100%;
     width: auto;
   }
+
+  div {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    text-align: center;
+  }
+
+  .active-image + div {
+    display: block;
+  }
+
+  [type="button"] {
+    color: transparent;
+    aspect-ratio: 1;
+    width: 6vh;
+    border-radius: 0;
+
+    &:first-of-type {
+      margin-right: var(--padding);
+    }
+  }
 }
