@@ -10,11 +10,13 @@
   font-weight: 700;
   font-style: normal;
 }
-/*@font-face {
-  font-family: "Libre Baskerville";
-  src: url("/LibreBaskerville.woff") format("woff");
+@font-face {
+  font-family: "Baskerville";
+  src:
+    local("Baskerville"),
+    local("Libre Baskerville"),
+    url("/LibreBaskerville.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-size-adjust: 0.8;
 }
-*/
