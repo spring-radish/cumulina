@@ -75,3 +75,7 @@
     }
   }
 }
+
+#details .slide.light footer::after {
+  background-image: url("/mouse-light.png");
+}

@@ -34,10 +34,6 @@
 
     &.light {
       color: black;
-
-      footer::after {
-        background-image: url("/mouse-light.png");
-      }
     }
 
     &.capturing {
