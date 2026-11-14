@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "extract-colors": "^4.2.1",
+    "html2canvas": "^1.4.1",
+    "jszip": "^3.10.2",
     "papaparse": "^5.7.0",
     "robot3": "^1.4.0"
   }
