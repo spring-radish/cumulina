@@ -8,6 +8,7 @@ export function downloadAll() {
   Promise.all(
     [...document.querySelectorAll(".slide")].map((slide) => {
       slide.classList.add("capturing");
+      resizeImage(slide.querySelector("img"));
       return html2canvas(slide, {
         // width: 1080,
         // height: 1350,
@@ -34,4 +35,23 @@ export function downloadAll() {
       model.send({ type: "return" });
     });
   });
+}
+
+function resizeImage(img) {
+  if (!img) return;
+  const naturalRatio = img.naturalWidth / img.naturalHeight;
+  img.style.aspectRatio = naturalRatio;
+
+  const actualWidth = Number(
+    window.getComputedStyle(img).width.match(/[\d.]*/),
+  );
+  const actualHeight = Number(
+    window.getComputedStyle(img).height.match(/[\d.]*/),
+  );
+  const availableRatio = actualWidth / actualHeight;
+
+  if (naturalRatio > availableRatio) {
+    // width-first
+    img.style.paddingBlock = `${(actualHeight - actualWidth / naturalRatio) / 2}px`;
+  }
 }
