@@ -4,7 +4,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.6cqi;
+      margin-bottom: calc(1.6 * var(--cqi));
     }
 
     & aside {
@@ -12,17 +12,17 @@
     }
 
     & h2 {
-      margin-bottom: 0.8cqi;
+      margin-bottom: calc(0.8 * var(--cqi));
     }
 
     & ul {
-      margin-top: 1.7cqi;
+      margin-top: calc(1.7 * var(--cqi));
       border-bottom: var(--border);
     }
 
     & li {
       border-top: var(--border);
-      padding-block: 1.8cqi;
+      padding-block: calc(1.8 * var(--cqi));
     }
 
     & time {

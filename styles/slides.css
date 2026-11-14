@@ -43,17 +43,18 @@
 
 @container slide {
   * {
-    --xl: 6cqi;
-    --lg: 4cqi;
-    --md: 3.5cqi;
-    --sm: 3.2cqi;
-    --xs: 2.9cqi;
+    --cqi: 1cqi;
+    --xl: calc(6 * var(--cqi));
+    --lg: calc(4 * var(--cqi));
+    --md: calc(3.5 * var(--cqi));
+    --sm: calc(3.2 * var(--cqi));
+    --xs: calc(2.9 * var(--cqi));
   }
 
   footer {
     font-size: var(--sm);
     position: absolute;
-    bottom: 3cqi;
-    right: 5cqi;
+    bottom: calc(3 * var(--cqi));
+    right: calc(5 * var(--cqi));
   }
 }

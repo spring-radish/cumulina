@@ -7,14 +7,14 @@ export function downloadAll() {
 
   Promise.all(
     [...document.querySelectorAll(".slide")].map((slide) => {
-      slide.style.width = "1080px";
+      slide.classList.add("capturing");
       return html2canvas(slide, {
         // width: 1080,
         // height: 1350,
         scale: 1,
       })
         .then((canvas) => {
-          slide.style.removeProperty("width");
+          slide.classList.remove("capturing");
           console.log(canvas);
           return new Promise((resolve) => canvas.toBlob(resolve));
         })
