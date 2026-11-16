@@ -1,5 +1,6 @@
 import { extractColors } from "extract-colors";
 import * as Paging from "./paging.js";
+import * as Upload from "./upload.js";
 import * as Pictures from "./pictures.js";
 
 const container = document.querySelector("#slides");
@@ -147,6 +148,9 @@ export function makeDetail(entry, i) {
 
     // ID
     details.lastElementChild.setAttribute("id", `detail-${i + 1}`);
+    // Listen for Drop
+    details.lastElementChild.addEventListener("drop", Upload.handleImageDrop);
+    console.log("added listeneer to", details.lastElementChild);
   } catch (err) {
     console.error(err.message);
   }

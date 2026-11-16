@@ -1,4 +1,5 @@
 import { model } from "./model";
+import * as Pictures from "./pictures.js";
 
 const fileInput = document.querySelector("#file-input");
 
@@ -10,7 +11,9 @@ export function init() {
   document.addEventListener("drop", (e) => {
     e.preventDefault();
     document.body.classList.remove("dragover");
-    console.log(e.dataTransfer.items);
+    // console.log(e.dataTransfer.items);
+
+    // For files dragged from the OS
     let files = [];
     for (const item of e.dataTransfer.items) {
       if (
@@ -34,4 +37,22 @@ export function init() {
     e.preventDefault();
     document.body.classList.remove("dragover");
   });
+}
+
+export function handleImageDrop(e) {
+  const targetSlide = e.currentTarget;
+  // console.log(e);
+  // For images dragged from the page
+  const uriList = [...e.dataTransfer.items].find(
+    (item) => item.type === "text/uri-list",
+  );
+  if (uriList) {
+    e.stopPropagation();
+    uriList.getAsString((blobString) => {
+      const imgElement = document.querySelector(
+        `#picture-picker img[src="${blobString}"]`,
+      );
+      Pictures.setImageInActive(imgElement, targetSlide);
+    });
+  }
 }
