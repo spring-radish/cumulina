@@ -72,16 +72,47 @@ export const model = Robot.interpret(machine, () => {
  * ===== Actions =====
  */
 
-function schema(data) {
+function schema(fields) {
   // console.log(data);
-  return new Map([
-    ["title", data["Title"] ?? data["Title/Series"]],
-    ["subtitle", data["Subtitle"]],
-    ["date", data["Date"]],
-    ["startTime", data["Start Time"]],
-    ["endTime", data["End Time"]],
-    ["description", data["Description"]],
-  ]);
+  // console.log(fields);
+  const title = fields.find(
+    (s) =>
+      s.toLowerCase().includes("title") ||
+      s.toLowerCase().includes("name") ||
+      s.toLowerCase().includes("series"),
+  );
+  const subtitle = fields.find((s) => s.toLowerCase().includes("subtitle"));
+  const date = fields.find(
+    (s) => s.toLowerCase().includes("date") || s.toLowerCase().includes("day"),
+  );
+  const startTime = fields.find(
+    (s) =>
+      s.toLowerCase().includes("time") &&
+      (s.toLowerCase().includes("start") || s.toLowerCase().includes("begin")),
+  );
+  const endTime = fields.find(
+    (s) =>
+      s.toLowerCase().includes("time") &&
+      (s.toLowerCase().includes("end") || s.toLowerCase().includes("close")),
+  );
+  const description = fields.find(
+    (s) =>
+      s.toLowerCase().includes("descrip") ||
+      s.toLowerCase().includes("summary") ||
+      s.toLowerCase().includes("about") ||
+      s.toLowerCase().includes("info") ||
+      s.toLowerCase().includes("details"),
+  );
+  // Currying
+  return (data) =>
+    new Map([
+      ["title", data[title]],
+      ["subtitle", data[subtitle]],
+      ["date", data[date]],
+      ["startTime", data[startTime]],
+      ["endTime", data[endTime]],
+      ["description", data[description]],
+    ]);
 }
 
 const filesUploaded = document.querySelector("#input ul");
@@ -101,10 +132,18 @@ function parseUploads(ctx) {
         const parsed = Papa.parse(text, {
           header: true,
           complete: (results) => {
-            const entries = results.data.map(schema).filter(hasTitle);
+            const entries = results.data
+              .map(schema(results.meta.fields))
+              .filter(hasTitle);
             // ctx.originalSchedule = merge(ctx.originalSchedule, entries);
             ctx.currentSchedule = entries;
             document.body.classList.add("has-schedule");
+            document.querySelector("#instructions").open = false;
+          },
+          error: (err) => {
+            window.alert(
+              `The parser hit an error in the CSV:\n ${err.message}`,
+            );
           },
         });
         filesUploaded.append(fileItem(file));
