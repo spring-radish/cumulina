@@ -2,15 +2,19 @@ export function listenPicturePicker() {
   const picturePicker = document.querySelector("#picture-picker");
 
   picturePicker.querySelectorAll("li").forEach((li) => {
-    li.addEventListener("click", setImageInActive);
+    li.addEventListener("click", (e) =>
+      setImageInActive(
+        e.currentTarget.querySelector("img"),
+        document.querySelector(".slide.active"),
+      ),
+    );
   });
 
   picturePicker.addEventListener("click", setColorInActive);
 }
 
-function setImageInActive(e) {
-  const pickedImage = e.currentTarget.querySelector("img");
-  const activeSlideImg = document.querySelector(".slide.active img");
+export function setImageInActive(pickedImage, targetSlide) {
+  const activeSlideImg = targetSlide.querySelector("img");
   if (!activeSlideImg) return;
 
   const imageUrl = pickedImage.getAttribute("src");
@@ -22,6 +26,7 @@ function setImageInActive(e) {
   document
     .querySelectorAll("#picture-picker img")
     .forEach((img) => img.classList.remove("active-image"));
+
   pickedImage.classList.add("active-image");
 }
 
