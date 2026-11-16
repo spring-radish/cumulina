@@ -56,7 +56,7 @@ const machine = Robot.createMachine(
    */
   () => ({
     fileList: [],
-    originalSchedule: [],
+    // originalSchedule: [],
     currentSchedule: [],
     images: new Map(),
     missingFields: [],
@@ -102,8 +102,8 @@ function parseUploads(ctx) {
           header: true,
           complete: (results) => {
             const entries = results.data.map(schema).filter(hasTitle);
-            ctx.originalSchedule = merge(ctx.originalSchedule, entries);
-            ctx.currentSchedule = merge(ctx.currentSchedule, entries);
+            // ctx.originalSchedule = merge(ctx.originalSchedule, entries);
+            ctx.currentSchedule = entries;
             document.body.classList.add("has-schedule");
           },
         });
@@ -174,7 +174,7 @@ function setFileList(ctx, event) {
 function populateSchedule(ctx, event) {
   return {
     ...ctx,
-    originalSchedule: event.data.schedule,
+    // originalSchedule: event.data.schedule,
     currentSchedule: event.data.schedule,
     missingFields: findMissingFields(event.data.schedule),
   };
@@ -190,12 +190,12 @@ function updateSchedule(ctx, event) {
   };
 }
 
-function resetSchedule(ctx) {
-  return {
-    ...ctx,
-    currentSchedule: originalSchedule,
-  };
-}
+// function resetSchedule(ctx) {
+//   return {
+//     ...ctx,
+//     currentSchedule: originalSchedule,
+//   };
+// }
 
 /**
  * ===== Guards =====
