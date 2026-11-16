@@ -27,12 +27,12 @@ const machine = Robot.createMachine(
         Robot.reduce(updateSchedule),
         Robot.action(renderDocument),
       ),
-      Robot.transition(
-        "reset",
-        "populated",
-        Robot.reduce(resetSchedule),
-        Robot.action(renderDocument),
-      ),
+      // Robot.transition(
+      //   "reset",
+      //   "populated",
+      //   Robot.reduce(resetSchedule),
+      //   Robot.action(renderDocument),
+      // ),
       Robot.transition("upload", "parsing", Robot.reduce(setFileList)),
       Robot.transition(
         "export",
