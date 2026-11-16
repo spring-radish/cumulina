@@ -192,6 +192,7 @@ function hasTitle(entry) {
 function renderDocument(ctx) {
   // console.log("rendering");
   Render.makeOverview(ctx.currentSchedule);
+  document.querySelector("#details").innerHTML = "";
   ctx.currentSchedule.forEach(Render.makeDetail);
   Intersection.listenForActiveSlide();
 
