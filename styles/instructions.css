@@ -1,0 +1,35 @@
+#instructions {
+  position: absolute;
+  top: 5lh;
+  left: 0.3lh;
+  z-index: 1;
+  display: block;
+  max-width: 60ch;
+  align-self: start;
+  padding: var(--padding);
+  font-size: 0.8rem;
+  background: var(--cream);
+  color: var(--brown);
+  height: max-content;
+  max-height: 100%;
+  overflow-y: scroll;
+
+  body[machine-state="exporting"] {
+    display: none;
+  }
+
+  p,
+  ul {
+    font-size: inherit;
+    margin-block: 0.5lh;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1lh;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
