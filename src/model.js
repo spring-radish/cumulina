@@ -134,13 +134,20 @@ function parseUploads(ctx) {
     for (const file of ctx.fileList) {
       // console.log(file);
       if (file.type === "text/csv") {
+        const now = new Date();
         const text = await file.text();
         const parsed = Papa.parse(text, {
           header: true,
           complete: (results) => {
             const entries = results.data
               .map(schema(results.meta.fields))
-              .filter(hasTitle);
+              .filter(hasTitle)
+              .toSorted((a, b) => {
+                const timestamp = (entry) =>
+                  Date.parse(entry.get("date")) ||
+                  Date.parse(`${entry.get("date")} ${now.getFullYear()}`);
+                return timestamp(a) - timestamp(b);
+              });
             // ctx.originalSchedule = merge(ctx.originalSchedule, entries);
             ctx.currentSchedule = entries;
             document.body.classList.add("has-schedule");
