@@ -1,3 +1,5 @@
+import { model } from "./model";
+
 export function listenPicturePicker() {
   const picturePicker = document.querySelector("#picture-picker");
 
@@ -10,12 +12,26 @@ export function listenPicturePicker() {
     );
   });
 
-  picturePicker.addEventListener("click", setColorInActive);
+  picturePicker.addEventListener("click", (e) => {
+    // e.preventDefault();
+    setColorInActive(
+      e.target.value,
+      document.querySelector(".slide.active"),
+      e.target.getAttribute("light"),
+    );
+  });
 }
 
 export function setImageInActive(pickedImage, targetSlide) {
   const activeSlideImg = targetSlide.querySelector("img");
   if (!activeSlideImg) return;
+
+  // console.log(Number(targetSlide.getAttribute("i")));
+  model.send({
+    type: "illustrate",
+    target: Number(targetSlide.getAttribute("i")),
+    image: pickedImage.getAttribute("src"),
+  });
 
   const imageUrl = pickedImage.getAttribute("src");
   const imageAlt = pickedImage.getAttribute("alt");
@@ -30,15 +46,22 @@ export function setImageInActive(pickedImage, targetSlide) {
   pickedImage.classList.add("active-image");
 }
 
-function setColorInActive(e) {
-  e.preventDefault();
-  const pickedColor = e.target.value;
-  const activeSlide = document.querySelector(".slide.active");
+function setColorInActive(pickedColor, activeSlide, colorIsLight) {
+  // e.preventDefault();
+  // const pickedColor = e.target.value;
+  // const activeSlide = document.querySelector(".slide.active");
   // console.log(pickedColor, activeSlide);
   if (!activeSlide || !pickedColor) return;
 
+  model.send({
+    type: "illustrate",
+    target: Number(activeSlide.getAttribute("i")),
+    color: pickedColor,
+    light: Boolean(colorIsLight),
+  });
+
   activeSlide.style.setProperty("--background", pickedColor);
-  if (e.target.getAttribute("light")) {
+  if (colorIsLight) {
     activeSlide.classList.add("light");
   } else {
     activeSlide.classList.remove("light");
