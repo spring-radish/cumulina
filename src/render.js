@@ -5,38 +5,43 @@ import * as Pictures from "./pictures.js";
 
 const container = document.querySelector("#slides");
 const overview = document.querySelector("#overview");
+const initialOverview = overview.innerHTML;
 const details = document.querySelector("#details");
 
 const overviewTemplate = overview.querySelector("#overview-template");
 const detailTemplate = details.querySelector("#detail-template");
 
 export function makeOverview(schedule) {
+  overview.innerHTML = initialOverview;
   if (schedule.length < 1) return;
   let pageCount = 1;
   const now = new Date();
-  let slideContainer = overview.querySelector(".slide");
-  slideContainer.classList.remove("hidden");
+
   let thisMonth =
     new Date(`${schedule[0].get("date")}`) ??
     new Date(`${schedule[0].get("date")} ${now.getFullYear()}`);
   thisMonth =
     thisMonth.toLocaleDateString("en-US", { month: "long" }) ?? "This Month’s";
 
-  fillOverviewSlide(slideContainer, schedule, pageCount);
+  const slideTemplate = document.importNode(overviewTemplate.content, true);
+  overview.append(slideTemplate);
 
-  let offset = Paging.splitOverview(slideContainer);
+  let slide = overview.lastElementChild;
+  fillOverviewSlide(slide, schedule, pageCount);
+
+  let offset = Paging.splitOverview(slide);
   // console.log(offset);
 
   while (offset !== null) {
     pageCount += 1;
     // console.log("in paging loop with offset", offset);
-    slideContainer = slideContainer.cloneNode(true);
+    slide = slide.cloneNode(true);
     schedule = schedule.slice(offset);
-    // console.log(fillOverviewSlide(slideContainer, schedule));
-    overview.append(slideContainer);
-    fillOverviewSlide(slideContainer, schedule, pageCount);
+    // console.log(fillOverviewSlide(slide, schedule));
+    overview.append(slide);
+    fillOverviewSlide(slide, schedule, pageCount);
 
-    offset = Paging.splitOverview(slideContainer);
+    offset = Paging.splitOverview(slide);
   }
 
   overview.querySelectorAll(".slide hgroup aside").forEach((aside) => {
