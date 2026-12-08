@@ -33,6 +33,12 @@ const machine = Robot.createMachine(
       //   Robot.reduce(resetSchedule),
       //   Robot.action(renderDocument),
       // ),
+      Robot.transition(
+        "illustrate",
+        "populated",
+        Robot.reduce(setIllustration),
+        // Robot.action(renderDocument),
+      ),
       Robot.transition("upload", "parsing", Robot.reduce(setFileList)),
       Robot.transition(
         "export",
@@ -228,6 +234,23 @@ function updateSchedule(ctx, event) {
     ...ctx,
     currentSchedule: newSchedule,
     // missingFields: findMissingFields(newSchedule),
+  };
+}
+
+function setIllustration(ctx, event) {
+  let schedule = ctx.currentSchedule;
+  if (event.image) {
+    schedule[event.target].set("illustration", event.image);
+  }
+  if (event.color) {
+    schedule[event.target].set("color", event.color);
+  }
+  if (event.light !== undefined) {
+    schedule[event.target].set("colorIsLight", event.light);
+  }
+  return {
+    ...ctx,
+    currentSchedule: schedule,
   };
 }
 
