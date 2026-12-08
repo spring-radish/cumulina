@@ -133,6 +133,9 @@ export function makeDetail(entry, i) {
 
     slide.querySelector("h1").innerText = fullTitle;
 
+    // Image
+    slide.querySelector("img").src = entry.get("illustration") ?? "";
+
     // "Thursday, October 1"
     slide.querySelectorAll("time span")[0].innerText =
       entryDate.toLocaleDateString("en-US", {
@@ -153,6 +156,14 @@ export function makeDetail(entry, i) {
 
     // ID
     details.lastElementChild.setAttribute("id", `detail-${i + 1}`);
+    details.lastElementChild.setAttribute("i", i);
+    details.lastElementChild.style.setProperty(
+      "--background",
+      entry.get("color") ?? "",
+    );
+    if (entry.get("colorIsLight")) {
+      details.lastElementChild.classList.add("light");
+    }
     // Listen for Drop
     details.lastElementChild.addEventListener("drop", Upload.handleImageDrop);
     // console.log("added listeneer to", details.lastElementChild);
