@@ -39,12 +39,12 @@ const machine = Robot.createMachine(
         "exporting",
         // Robot.guard(isComplete)
       ),
-      Robot.transition("export", "confirmation"),
+      // Robot.transition("export", "confirmation"),
     ),
-    confirmation: Robot.state(
-      Robot.transition("confirm", "exporting"),
-      Robot.transition("cancel", "populated"),
-    ),
+    // confirmation: Robot.state(
+    //   Robot.transition("confirm", "exporting"),
+    //   Robot.transition("cancel", "populated"),
+    // ),
     exporting: Robot.state(
       Robot.action(exportImages),
       Robot.transition("return", "populated"),
@@ -59,7 +59,7 @@ const machine = Robot.createMachine(
     // originalSchedule: [],
     currentSchedule: [],
     images: new Map(),
-    missingFields: [],
+    // missingFields: [],
   }),
 );
 
@@ -208,6 +208,7 @@ function exportImages(ctx) {
  */
 
 function setFileList(ctx, event) {
+  // console.log("files are", event.data);
   return { ...ctx, fileList: event.data };
 }
 
@@ -216,7 +217,7 @@ function populateSchedule(ctx, event) {
     ...ctx,
     // originalSchedule: event.data.schedule,
     currentSchedule: event.data.schedule,
-    missingFields: findMissingFields(event.data.schedule),
+    // missingFields: findMissingFields(event.data.schedule),
   };
 }
 
@@ -226,7 +227,7 @@ function updateSchedule(ctx, event) {
   return {
     ...ctx,
     currentSchedule: newSchedule,
-    missingFields: findMissingFields(newSchedule),
+    // missingFields: findMissingFields(newSchedule),
   };
 }
 

@@ -155,7 +155,7 @@ export function makeDetail(entry, i) {
     details.lastElementChild.setAttribute("id", `detail-${i + 1}`);
     // Listen for Drop
     details.lastElementChild.addEventListener("drop", Upload.handleImageDrop);
-    console.log("added listeneer to", details.lastElementChild);
+    // console.log("added listeneer to", details.lastElementChild);
   } catch (err) {
     console.error(err.message);
   }
